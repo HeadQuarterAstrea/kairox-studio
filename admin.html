@@ -9,6 +9,7 @@
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="styles.css">
     <script src="config.js" defer></script>
+    <script src="staff-roles.js" defer></script>
     <script src="admin.js" defer></script>
   </head>
   <body class="admin-page">
@@ -21,9 +22,9 @@
     </header>
     <main class="admin-main">
       <section class="admin-card">
-        <div class="section-label"><span>ADMIN</span> ESPACE PRIVÉ</div>
-        <h1>Administration</h1>
-        <p class="admin-intro">Connecte-toi avec le compte administrateur autorisé dans Supabase.</p>
+        <div class="section-label"><span>STAFF</span> ESPACE PRIVÉ</div>
+        <h1>Espace Staff</h1>
+        <p class="admin-intro">Connecte-toi avec ton compte Staff. Seuls la Direction, les Superviseurs et les Administrateurs peuvent gérer les recrutements et les candidatures.</p>
         <form id="admin-login" class="admin-login">
           <label>
             <span>Adresse e-mail</span>
@@ -36,14 +37,26 @@
           <button class="button button-primary" type="submit">Se connecter <span aria-hidden="true">→</span></button>
         </form>
         <div id="admin-dashboard" hidden>
-          <div class="admin-dashboard-heading">
+          <section class="staff-management-section" id="recruitment-management">
             <div>
-              <h2>Candidatures</h2>
-              <p id="application-count">Chargement…</p>
+              <div class="section-label"><span>01</span> OUVERTURE DES POSTES</div>
+              <h2>Gérer les recrutements</h2>
+              <p>Cette action est réservée à la Direction, aux Superviseurs et aux Administrateurs.</p>
             </div>
-            <button class="button button-outline" id="admin-logout" type="button">Déconnexion</button>
-          </div>
-          <div class="applications-list" id="applications-list"></div>
+            <form class="opening-manager-form" id="opening-manager-form">
+              <label><span>Poste à recruter</span><select id="opening-role" name="role" required></select></label>
+              <label><span>Description du poste <small>(facultative)</small></span><textarea name="description" rows="3" maxlength="500" placeholder="Présente brièvement les missions du poste."></textarea></label>
+              <button class="button button-primary" type="submit" id="opening-submit">Ouvrir le recrutement <span aria-hidden="true">→</span></button>
+            </form>
+            <div class="opening-manager-list" id="opening-manager-list"></div>
+          </section>
+          <section class="staff-management-section applications-management">
+            <div class="admin-dashboard-heading">
+              <div><div class="section-label"><span>02</span> CANDIDATURES</div><h2>Suivi des candidatures</h2><p id="application-count">Chargement…</p></div>
+              <button class="button button-outline" id="admin-logout" type="button">Déconnexion</button>
+            </div>
+            <div class="applications-list" id="applications-list"></div>
+          </section>
         </div>
         <p class="admin-status" id="admin-status" role="status" aria-live="polite"></p>
       </section>

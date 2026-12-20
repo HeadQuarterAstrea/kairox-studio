@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101114">
+    <meta name="description" content="Candidate à un poste actuellement ouvert chez Kairox Studio.">
+    <meta name="robots" content="noindex, follow">
+    <title>Candidature — Kairox Studio</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script src="config.js" defer></script>
+    <script src="script.js" defer></script>
+    <script src="staff-roles.js" defer></script>
+    <script src="candidature.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Kairox Studio, accueil"><span class="brand-mark" aria-hidden="true"><span></span></span><span>KAIROX<span class="brand-light"> STUDIO</span></span></a>
+      <a class="admin-back" href="recrutements.html">← Tous les recrutements</a>
+    </header>
+    <main class="admin-main">
+      <section class="admin-card application-page-card">
+        <div class="section-label"><span>CANDIDATURE</span> KAIROX STUDIO</div>
+        <h1>Présente-toi<br><span>à l'équipe.</span></h1>
+        <p class="admin-intro" id="application-opening">Vérification du poste…</p>
+        <form class="application-form" id="application-form" hidden>
+          <input type="hidden" name="recruitment_opening_id">
+          <input type="hidden" name="role">
+          <div class="form-grid">
+            <label><span>Nom d'utilisateur Roblox <b>*</b></span><input name="roblox_username" autocomplete="username" minlength="3" maxlength="20" required placeholder="Ton pseudo Roblox"></label>
+            <label><span>Contact Discord <small>(facultatif)</small></span><input name="discord_contact" maxlength="100" placeholder="Ton identifiant Discord"></label>
+            <label class="form-wide"><span>Parle-nous de toi et de ce qui te motive pour ce rôle <b>*</b></span><textarea name="motivation" minlength="30" maxlength="1500" rows="5" required placeholder="Tes idées, ton expérience, ce qui te motive…"></textarea></label>
+            <label class="form-consent form-wide"><input name="privacy_consent" type="checkbox" required><span>J'accepte que mes réponses soient utilisées pour étudier ma candidature et que l'équipe me recontacte. <b>*</b></span></label>
+          </div>
+          <div class="form-bottom"><p>N'envoie jamais de mot de passe ni d'information privée. Tes réponses servent uniquement à étudier ta candidature.</p><button class="button button-primary" type="submit" id="application-submit">Envoyer ma candidature <span aria-hidden="true">→</span></button></div>
+        </form>
+        <p class="form-status" id="application-status" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+    <footer class="site-footer"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><span></span></span><span>KAIROX<span class="brand-light"> STUDIO</span></span></a><span class="copyright">© <span id="year"></span> Kairox Studio</span></footer>
+  </body>
+</html>

@@ -6,9 +6,21 @@ const dashboard = document.querySelector("#admin-dashboard");
 const adminStatus = document.querySelector("#admin-status");
 const applicationsList = document.querySelector("#applications-list");
 const applicationCount = document.querySelector("#application-count");
+const openingForm = document.querySelector("#opening-manager-form");
+const openingRole = document.querySelector("#opening-role");
+const openingList = document.querySelector("#opening-manager-list");
+const openingSubmit = document.querySelector("#opening-submit");
 const sessionStorageKey = "kairox-admin-session";
+const supabaseConfigured = Boolean(supabaseUrl && supabaseAnonKey);
 
 document.querySelector("#year").textContent = new Date().getFullYear();
+
+window.KAIROX_ROLES.forEach((role) => {
+  const option = document.createElement("option");
+  option.value = role.value;
+  option.textContent = `${role.label} — ${role.department}`;
+  openingRole.append(option);
+});
 
 function showStatus(message, isError = false) {
   adminStatus.textContent = message;
@@ -54,7 +66,7 @@ async function adminRequest(path, options = {}) {
     throw new Error(`La requête a échoué (HTTP ${response.status}).`);
   }
 
-  if (response.status === 204) return null;
+  if (response.status === 204 || options.headers?.Prefer?.includes("return=minimal")) return null;
   return response.json();
 }
 
@@ -74,13 +86,20 @@ function createApplicationCard(application) {
   const role = document.createElement("p");
   role.className = "application-role";
   const roleLabels = {
-    builder: "Builder / mappeur",
-    scripter: "Scripteur",
-    designer: "Designer / UI",
-    community: "Communauté",
-    other: "Autre talent",
+    direction: "Direction",
+    superviseur: "Superviseur",
+    administrateur: "Administrateur",
+    moderateur_junior: "Modérateur Junior",
+    moderateur_titulaire: "Modérateur Titulaire",
+    moderateur_senior: "Modérateur Sénior",
+    animateur_junior: "Animateur Junior",
+    animateur: "Animateur",
+    gestion_developpement: "Gestion Développement",
+    developpeur: "Développeur",
+    loriste: "Loriste",
   };
-  role.textContent = `Rôle : ${roleLabels[application.role] ?? "Autre talent"}`;
+  const roleName = roleLabels[application.role] ?? application.role;
+  role.textContent = `Poste : ${roleName}`;
   const contact = document.createElement("p");
   contact.textContent = application.discord_contact
     ? `Discord : ${application.discord_contact}`
@@ -159,20 +178,162 @@ async function loadApplications() {
   }
 }
 
+function getLatestOpenings(openings) {
+  const latest = new Map();
+  openings.forEach((opening) => {
+    if (!latest.has(opening.role)) latest.set(opening.role, opening);
+  });
+  return latest;
+}
+
+function createOpeningCard(opening) {
+  const role = window.KAIROX_ROLES.find((item) => item.value === opening.role);
+  if (!role) return null;
+
+  const card = document.createElement("article");
+  card.className = "opening-manager-card";
+  const details = document.createElement("div");
+  const department = document.createElement("p");
+  department.className = "role-pole";
+  department.textContent = role.department;
+  const title = document.createElement("h3");
+  title.textContent = role.label;
+  const description = document.createElement("p");
+  description.className = "opening-description";
+  description.textContent = opening.description || "Aucune description renseignée.";
+  details.append(department, title, description);
+
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = opening.is_open ? "button button-outline" : "button button-primary";
+  button.textContent = opening.is_open ? "Fermer le poste" : "Ouvrir le poste";
+  button.addEventListener("click", async () => {
+    button.disabled = true;
+    try {
+      if (opening.is_open) {
+        const updated = await adminRequest(
+          `recruitment_openings?id=eq.${encodeURIComponent(opening.id)}&is_open=eq.true&select=id`,
+          {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json", Prefer: "return=representation" },
+            body: JSON.stringify({ is_open: false, closed_at: new Date().toISOString() }),
+          },
+        );
+        if (!updated?.length) throw new Error("Ce poste n'a pas été fermé.");
+      } else {
+        const response = await adminRequest("recruitment_openings", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Prefer: "return=minimal",
+          },
+          body: JSON.stringify({
+            role: opening.role,
+            department: role.department,
+            description: opening.description ?? "",
+          }),
+        });
+        if (response !== null) throw new Error("Réponse inattendue du serveur.");
+      }
+      showStatus(opening.is_open ? "Recrutement fermé." : "Recrutement ouvert.");
+      await loadOpenings();
+    } catch (error) {
+      showStatus("Impossible de modifier ce recrutement. Vérifie les droits ou si ce poste est déjà ouvert.", true);
+      console.error(error);
+    } finally {
+      button.disabled = false;
+    }
+  });
+  card.append(details, button);
+  return card;
+}
+
+async function loadOpenings() {
+  openingList.replaceChildren();
+  try {
+    const openings = await adminRequest(
+      "recruitment_openings?select=id,role,description,is_open,opened_at&order=opened_at.desc",
+    );
+    const latestOpenings = getLatestOpenings(openings);
+    const cards = window.KAIROX_ROLES
+      .map((role) => latestOpenings.get(role.value))
+      .filter(Boolean)
+      .map(createOpeningCard)
+      .filter(Boolean);
+
+    if (cards.length === 0) {
+      const empty = document.createElement("p");
+      empty.className = "applications-empty";
+      empty.textContent = "Aucun recrutement n'a encore été ouvert.";
+      openingList.append(empty);
+    } else {
+      openingList.append(...cards);
+    }
+
+    const openRoles = new Set(
+      openings.filter((opening) => opening.is_open).map((opening) => opening.role),
+    );
+    Array.from(openingRole.options).forEach((option) => {
+      option.disabled = openRoles.has(option.value);
+    });
+    openingRole.value = window.KAIROX_ROLES.find((role) => !openRoles.has(role.value))?.value ?? "";
+    openingSubmit.disabled = openingRole.value === "";
+  } catch (error) {
+    const failed = document.createElement("p");
+    failed.className = "admin-status is-error";
+    failed.textContent = "Impossible de charger les postes. Vérifie la migration Supabase.";
+    openingList.append(failed);
+    openingSubmit.disabled = true;
+    console.error(error);
+  }
+}
+
+openingForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (!supabaseConfigured || !openingRole.value) return;
+
+  openingSubmit.disabled = true;
+  try {
+    const selectedRole = window.KAIROX_ROLES.find((role) => role.value === openingRole.value);
+    const formData = new FormData(openingForm);
+    const response = await adminRequest("recruitment_openings", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Prefer: "return=minimal",
+      },
+      body: JSON.stringify({
+        role: selectedRole.value,
+        department: selectedRole.department,
+        description: formData.get("description").trim(),
+      }),
+    });
+    if (response !== null) throw new Error("Réponse inattendue du serveur.");
+    openingForm.reset();
+    showStatus("Le recrutement est ouvert. Le poste est maintenant visible sur le site.");
+    await loadOpenings();
+  } catch (error) {
+    showStatus("Impossible d'ouvrir ce recrutement. Vérifie tes droits et l'état du poste.", true);
+    console.error(error);
+  } finally {
+    openingSubmit.disabled = false;
+  }
+});
+
 async function restoreSession() {
   setAuthenticated(true);
   try {
-    const isAdmin = await adminRequest("rpc/is_kairox_admin", {
+    const isManager = await adminRequest("rpc/is_kairox_manager", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({}),
     });
-    if (isAdmin !== true) throw new Error("Ce compte n'est pas administrateur.");
-    await loadApplications();
+    if (isManager !== true) throw new Error("Ce compte ne peut pas gérer les recrutements.");
+    await Promise.all([loadOpenings(), loadApplications()]);
   } catch (error) {
     sessionStorage.removeItem(sessionStorageKey);
     setAuthenticated(false);
-    showStatus("Session expirée ou compte sans accès admin. Reconnecte-toi avec un compte autorisé.", true);
+    showStatus("Session expirée ou compte sans droit de gestion. Seuls la Direction, les Superviseurs et les Administrateurs peuvent accéder à cet espace.", true);
     console.error(error);
   }
 }
@@ -210,18 +371,18 @@ loginForm.addEventListener("submit", async (event) => {
       expiresAt: Date.now() + result.expires_in * 1000,
     }));
     loginForm.reset();
-    const isAdmin = await adminRequest("rpc/is_kairox_admin", {
+    const isManager = await adminRequest("rpc/is_kairox_manager", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({}),
     });
-    if (isAdmin !== true) {
+    if (isManager !== true) {
       sessionStorage.removeItem(sessionStorageKey);
-      throw new Error("Ce compte n'est pas administrateur.");
+      throw new Error("Ce compte ne peut pas gérer les recrutements.");
     }
     setAuthenticated(true);
     showStatus("");
-    await loadApplications();
+    await Promise.all([loadOpenings(), loadApplications()]);
   } catch (error) {
     showStatus("Connexion impossible. Vérifie tes identifiants et que ton compte est autorisé.", true);
     console.error(error);
@@ -257,8 +418,8 @@ document.querySelector("#admin-logout").addEventListener("click", async () => {
   showStatus(logoutMessage, logoutMessage !== "Tu es déconnecté·e.");
 });
 
-if (!supabaseUrl || !supabaseAnonKey) {
-  showStatus("Supabase n'est pas encore configuré. Consulte le README pour activer l'espace admin.", true);
+if (!supabaseConfigured) {
+  showStatus("Supabase n'est pas configuré. Consulte le README pour activer l'espace Staff.", true);
 } else if (readSession()) {
   restoreSession();
 }
