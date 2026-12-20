@@ -8,7 +8,7 @@ begin
   where email = 'tornerlucas89@gmail.com';
 
   if admin_user_id is null then
-    raise exception 'No Supabase Auth user found for admin@example.com';
+    raise exception 'No Supabase Auth user found for tornerlucas89@gmail.com';
   end if;
 
   insert into public.admin_users (user_id)
