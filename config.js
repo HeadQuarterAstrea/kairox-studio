@@ -1,5 +1,5 @@
 window.KAIROX_CONFIG = {
   musicUrl: "",
-  supabaseUrl: "https://jubscjttchhqryxogspv.supabase.co",
-  supabaseAnonKey: "sb_publishable_I2zrfVPHL5CLe9uNOOW1nA_V1dRZfcK",
+  supabaseUrl: "https://dsathjpibxfzzqfudweg.supabase.co",
+  supabaseAnonKey: "sb_publishable_5vd4hnJ_014aWVxXGYox8Q_-vc1I74T",
 };
