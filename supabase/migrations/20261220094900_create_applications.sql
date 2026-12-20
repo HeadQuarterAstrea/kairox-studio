@@ -55,8 +55,3 @@ on public.applications for update
 to authenticated
 using ((select public.is_kairox_admin()))
 with check ((select public.is_kairox_admin()));
-
--- Après avoir créé un utilisateur dans Supabase Auth, remplace l'adresse ci-dessous
--- par son e-mail, puis exécute cette requête dans l'éditeur SQL :
--- insert into public.admin_users (user_id)
--- select id from auth.users where email = 'admin@example.com';
