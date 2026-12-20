@@ -15,12 +15,14 @@ const supabaseConfigured = Boolean(supabaseUrl && supabaseAnonKey);
 
 document.querySelector("#year").textContent = new Date().getFullYear();
 
-window.KAIROX_ROLES.forEach((role) => {
-  const option = document.createElement("option");
-  option.value = role.value;
-  option.textContent = `${role.label} — ${role.department}`;
-  openingRole.append(option);
-});
+window.KAIROX_ROLES
+  .filter((role) => window.KAIROX_RECRUITMENT_ROLE_VALUES.includes(role.value))
+  .forEach((role) => {
+    const option = document.createElement("option");
+    option.value = role.value;
+    option.textContent = `${role.label} — ${role.department}`;
+    openingRole.append(option);
+  });
 
 function showStatus(message, isError = false) {
   adminStatus.textContent = message;
@@ -276,6 +278,7 @@ async function loadOpenings() {
     );
     const latestOpenings = getLatestOpenings(openings);
     const cards = window.KAIROX_ROLES
+      .filter((role) => window.KAIROX_RECRUITMENT_ROLE_VALUES.includes(role.value))
       .map((role) => latestOpenings.get(role.value))
       .filter(Boolean)
       .map(createOpeningCard)

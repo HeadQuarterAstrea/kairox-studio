@@ -103,16 +103,6 @@ h1 span, h2 span { color: var(--accent); }
 .help-answer h3 { margin: 0 0 9px; font-size: 15px; }
 .help-answer p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
 .help-answer .text-link { margin-top: 13px; }
-.staff-structure { padding-top: 75px; padding-bottom: 82px; }
-.staff-structure-alt { background: var(--bg-soft); }
-.role-grid { display: grid; gap: 14px; }
-.role-grid-leadership { grid-template-columns: repeat(3, 1fr); }
-.role-grid-poles { grid-template-columns: repeat(2, 1fr); }
-.role-card { min-height: 160px; padding: 24px; border: 1px solid var(--line); background: #17191e; }
-.role-card-lead { min-height: 170px; background: linear-gradient(140deg, #1d2027, #17191e); }
-.role-card > span { color: #68b0ff; font: 600 10px "Space Grotesk", sans-serif; letter-spacing: .15em; }
-.role-card h3 { margin: 13px 0 9px; font-size: 19px; }
-.role-card > p:not(.role-pole) { color: var(--muted); font-size: 12px; line-height: 1.75; margin: 0; }
 .role-pole { margin: 0 0 9px; color: #69b1ff; font: 600 9px "Space Grotesk", sans-serif; letter-spacing: .14em; }
 
 .section-wrap { padding-left: 7.2%; padding-right: 7.2%; }
@@ -283,16 +273,6 @@ h1 span, h2 span { color: var(--accent); }
 .player-quick-links small { margin-top: 4px; color: var(--muted); font-size: 10px; }
 .player-quick-links b { margin-left: auto; color: #65b0ff; }
 
-.logo-gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; padding-bottom: 80px; }
-.logo-tile { min-height: 235px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 18px; background: #15171c; border: 1px solid var(--line); border-radius: 12px; text-align: center; }
-.logo-tile img { width: 125px; height: 125px; object-fit: contain; }
-.logo-tile h2 { margin: 9px 0; font-size: 13px; }
-.logo-tile > a:not(.button) { color: #70b7ff; font-size: 11px; }
-.logo-tile-studio { grid-column: span 2; }
-.logo-tile-studio img { width: min(300px, 100%); height: 125px; }
-
-.staff-emblem { width: 70px; height: 70px; float: right; object-fit: contain; }
-.role-card-lead .staff-emblem { width: 82px; height: 82px; margin-top: -7px; }
 .moderation-list { display: grid; gap: 13px; margin-top: 20px; }
 .moderation-card { padding: 19px; border: 1px solid var(--line); background: #111216; }
 .moderation-card-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 15px; }
@@ -384,9 +364,8 @@ h1 span, h2 span { color: var(--accent); }
   .application-card { padding: 16px; }
   .application-card-heading { align-items: flex-start; flex-direction: column; gap: 6px; }
   .inner-hero { min-height: 0; padding-top: 66px; padding-bottom: 60px; }
-  .community-tiles, .role-grid-leadership, .role-grid-poles, .openings-list, .recruitment-role-list { grid-template-columns: 1fr; }
+  .community-tiles, .openings-list, .recruitment-role-list { grid-template-columns: 1fr; }
   .community-tiles { padding-bottom: 60px; }
-  .staff-structure { padding-top: 58px; padding-bottom: 62px; }
   .opening-card, .opening-manager-card { align-items: flex-start; flex-direction: column; }
   .recruitment-preview { align-items: flex-start; flex-direction: column; }
   .recruitment-preview .button { margin-left: 0; }
@@ -397,8 +376,6 @@ h1 span, h2 span { color: var(--accent); }
   .homepage .hero-art { right: 0; }
   .homepage .hero-content { padding-bottom: 320px; }
   .player-quick-links { grid-template-columns: 1fr; }
-  .logo-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .logo-tile-studio { grid-column: span 2; }
   .community-form .form-grid { grid-template-columns: 1fr; }
   .status-card { padding: 25px; }
   .moderation-card-heading { align-items: flex-start; flex-direction: column; }

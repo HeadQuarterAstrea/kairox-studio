@@ -11,3 +11,13 @@ window.KAIROX_ROLES = [
   { value: "developpeur", label: "Développeur", department: "Pôle Créativité" },
   { value: "loriste", label: "Loriste", department: "Pôle Créativité" },
 ];
+
+window.KAIROX_RECRUITMENT_ROLE_VALUES = [
+  "moderateur_junior",
+  "moderateur_titulaire",
+  "moderateur_senior",
+  "animateur_junior",
+  "animateur",
+  "developpeur",
+  "loriste",
+];

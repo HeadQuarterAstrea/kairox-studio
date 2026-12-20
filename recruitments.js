@@ -3,20 +3,12 @@ const supabaseUrl = (config.supabaseUrl ?? "").replace(/\/+$/, "");
 const supabaseAnonKey = config.supabaseAnonKey ?? "";
 const groups = [
   {
-    label: "Direction & Administration",
-    roles: ["direction", "superviseur", "administrateur"],
-  },
-  {
     label: "Pôle Modération",
     roles: ["moderateur_junior", "moderateur_titulaire", "moderateur_senior"],
   },
   {
     label: "Pôle Animation",
     roles: ["animateur_junior", "animateur"],
-  },
-  {
-    label: "Gestion Développement",
-    roles: ["gestion_developpement"],
   },
   {
     label: "Pôle Créativité",
