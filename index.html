@@ -6,10 +6,9 @@
     <meta name="theme-color" content="#101114">
     <meta name="description" content="Kairox Studio crée des expériences Roblox et rassemble une communauté de joueurs.">
     <title>Kairox Studio — Nos aventures sur Roblox</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="styles.css">
+    <script src="config.js" defer></script>
     <script src="script.js" defer></script>
   </head>
   <body>
@@ -18,6 +17,10 @@
         <span class="brand-mark" aria-hidden="true"><span></span></span>
         <span>KAIROX<span class="brand-light"> STUDIO</span></span>
       </a>
+      <button class="music-toggle" id="music-toggle" type="button" aria-label="Musique indisponible" aria-pressed="false" disabled>
+        <span class="music-icon" aria-hidden="true">♫</span>
+        <span id="music-label">Musique indisponible</span>
+      </button>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
         <span class="sr-only">Ouvrir le menu</span>
         <span></span><span></span>
@@ -26,6 +29,7 @@
         <a href="#univers">Notre univers</a>
         <a href="#jeux">Nos jeux</a>
         <a href="#communaute">Communauté</a>
+        <a href="#recrutement">Recrutement</a>
         <a class="nav-cta" href="https://www.roblox.com/" target="_blank" rel="noreferrer">Nous suivre sur Roblox <span aria-hidden="true">↗</span></a>
       </nav>
     </header>
@@ -93,6 +97,52 @@
         </article>
       </section>
 
+      <section class="recruitment section-wrap" id="recrutement">
+        <div class="section-heading">
+          <div>
+            <div class="section-label"><span>04</span> REJOINDRE L'ÉQUIPE</div>
+            <h2>On construit la suite<br><span>ensemble.</span></h2>
+          </div>
+          <p>Tu as une idée, un talent ou l'envie de créer sur Roblox ?<br>Présente-toi à l'équipe Kairox.</p>
+        </div>
+        <form class="application-form" id="application-form">
+          <div class="form-grid">
+            <label>
+              <span>Nom d'utilisateur Roblox <b>*</b></span>
+              <input name="roblox_username" autocomplete="username" minlength="3" maxlength="20" required placeholder="Ton pseudo Roblox">
+            </label>
+            <label>
+              <span>Rôle souhaité <b>*</b></span>
+              <select name="role" required>
+                <option value="" selected disabled>Choisis un rôle</option>
+                <option value="builder">Builder / mappeur</option>
+                <option value="scripter">Scripteur</option>
+                <option value="designer">Designer / UI</option>
+                <option value="community">Communauté</option>
+                <option value="other">Autre talent</option>
+              </select>
+            </label>
+            <label class="form-wide">
+              <span>Contact Discord <small>(facultatif)</small></span>
+              <input name="discord_contact" maxlength="100" placeholder="Ton identifiant Discord">
+            </label>
+            <label class="form-wide">
+              <span>Parle-nous de toi et de ce que tu aimerais créer <b>*</b></span>
+              <textarea name="motivation" minlength="30" maxlength="1500" rows="5" required placeholder="Tes idées, ton expérience, ce qui te motive…"></textarea>
+            </label>
+            <label class="form-consent form-wide">
+              <input name="privacy_consent" type="checkbox" required>
+              <span>J'accepte que mes réponses soient utilisées pour étudier ma candidature et que l'équipe me recontacte. <b>*</b></span>
+            </label>
+          </div>
+          <div class="form-bottom">
+            <p>N'envoie jamais de mot de passe ni d'information privée. Tes réponses servent uniquement à étudier ta candidature.</p>
+            <button class="button button-primary" type="submit" id="application-submit" disabled>Envoyer ma candidature <span aria-hidden="true">→</span></button>
+          </div>
+          <p class="form-status" id="application-status" aria-live="polite">Le formulaire sera activé après la configuration du service de candidatures.</p>
+        </form>
+      </section>
+
       <section class="community" id="communaute">
         <div class="community-inner">
           <div class="section-label"><span>03</span> REJOIGNEZ L'AVENTURE</div>
@@ -110,7 +160,9 @@
         <span>KAIROX<span class="brand-light"> STUDIO</span></span>
       </a>
       <p>Un studio indépendant, des aventures Roblox.</p>
+      <a class="footer-admin" href="admin.html">Accès administration <span aria-hidden="true">↗</span></a>
       <span class="copyright">© <span id="year"></span> Kairox Studio</span>
     </footer>
+    <audio id="background-music" preload="none" loop></audio>
   </body>
 </html>

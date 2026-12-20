@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101114">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Administration — Kairox Studio</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script src="config.js" defer></script>
+    <script src="admin.js" defer></script>
+  </head>
+  <body class="admin-page">
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Kairox Studio, accueil">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>KAIROX<span class="brand-light"> STUDIO</span></span>
+      </a>
+      <a class="admin-back" href="index.html">← Retour au site</a>
+    </header>
+    <main class="admin-main">
+      <section class="admin-card">
+        <div class="section-label"><span>ADMIN</span> ESPACE PRIVÉ</div>
+        <h1>Administration</h1>
+        <p class="admin-intro">Connecte-toi avec le compte administrateur autorisé dans Supabase.</p>
+        <form id="admin-login" class="admin-login">
+          <label>
+            <span>Adresse e-mail</span>
+            <input name="email" type="email" autocomplete="username" required>
+          </label>
+          <label>
+            <span>Mot de passe</span>
+            <input name="password" type="password" autocomplete="current-password" required>
+          </label>
+          <button class="button button-primary" type="submit">Se connecter <span aria-hidden="true">→</span></button>
+        </form>
+        <div id="admin-dashboard" hidden>
+          <div class="admin-dashboard-heading">
+            <div>
+              <h2>Candidatures</h2>
+              <p id="application-count">Chargement…</p>
+            </div>
+            <button class="button button-outline" id="admin-logout" type="button">Déconnexion</button>
+          </div>
+          <div class="applications-list" id="applications-list"></div>
+        </div>
+        <p class="admin-status" id="admin-status" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>KAIROX<span class="brand-light"> STUDIO</span></span>
+      </a>
+      <span class="copyright">© <span id="year"></span> Kairox Studio</span>
+    </footer>
+  </body>
+</html>
