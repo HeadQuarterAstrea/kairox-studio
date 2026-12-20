@@ -5,7 +5,7 @@ begin
   select id
   into admin_user_id
   from auth.users
-  where email = 'admin@example.com';
+  where email = 'tornerlucas89@gmail.com';
 
   if admin_user_id is null then
     raise exception 'No Supabase Auth user found for admin@example.com';
