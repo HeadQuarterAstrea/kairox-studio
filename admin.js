@@ -27,6 +27,26 @@ function showStatus(message, isError = false) {
   adminStatus.classList.toggle("is-error", isError);
 }
 
+function getLoginFailureMessage(status) {
+  if (status === 400) {
+    return "Adresse ou mot de passe incorrect, ou compte absent de Supabase Auth. Crée d'abord le compte dans Supabase > Authentication > Users.";
+  }
+  if (status === 401) {
+    return "Supabase a refusé la clé publique du site. Vérifie l'URL et la clé dans config.js.";
+  }
+  if (status === 404) {
+    return "Le service Auth de ce projet Supabase est introuvable. Vérifie l'URL du projet dans config.js.";
+  }
+  if (status === 429) {
+    return "Trop de tentatives de connexion. Attends quelques minutes avant de réessayer.";
+  }
+  return `Supabase n'a pas pu traiter la connexion (HTTP ${status}). Vérifie que le projet est actif.`;
+}
+
+function getStaffPermissionMessage() {
+  return "Le compte Supabase est reconnu, mais n'a pas les droits Staff. Applique les migrations, puis exécute supabase/add-admin.example.sql avec l'adresse de ce compte.";
+}
+
 function readSession() {
   const stored = sessionStorage.getItem(sessionStorageKey);
   if (!stored) return null;
@@ -334,7 +354,7 @@ async function restoreSession() {
   } catch (error) {
     sessionStorage.removeItem(sessionStorageKey);
     setAuthenticated(false);
-    showStatus("Session expirée ou compte sans droit de gestion. Seuls la Direction, les Superviseurs et les Administrateurs peuvent accéder à cet espace.", true);
+    showStatus(`${getStaffPermissionMessage()} Seuls la Direction, les Superviseurs et les Administrateurs peuvent accéder à cet espace.`, true);
     console.error(error);
   }
 }
@@ -351,8 +371,9 @@ loginForm.addEventListener("submit", async (event) => {
   showStatus("Connexion…");
   const formData = new FormData(loginForm);
 
+  let response;
   try {
-    const response = await fetch(`${supabaseUrl}/auth/v1/token?grant_type=password`, {
+    response = await fetch(`${supabaseUrl}/auth/v1/token?grant_type=password`, {
       method: "POST",
       headers: {
         apikey: supabaseAnonKey,
@@ -363,9 +384,21 @@ loginForm.addEventListener("submit", async (event) => {
         password: formData.get("password"),
       }),
     });
+  } catch (error) {
+    showStatus("Impossible de joindre Supabase. Vérifie que le projet est actif et que l'URL du projet dans config.js est correcte.", true);
+    console.error(error);
+    submitButton.disabled = false;
+    return;
+  }
 
-    if (!response.ok) throw new Error(`Connexion refusée (HTTP ${response.status}).`);
+  if (!response.ok) {
+    showStatus(getLoginFailureMessage(response.status), true);
+    console.error(`Supabase authentication failed (HTTP ${response.status}).`);
+    submitButton.disabled = false;
+    return;
+  }
 
+  try {
     const result = await response.json();
     sessionStorage.setItem(sessionStorageKey, JSON.stringify({
       accessToken: result.access_token,
@@ -379,14 +412,17 @@ loginForm.addEventListener("submit", async (event) => {
     });
     if (isManager !== true) {
       sessionStorage.removeItem(sessionStorageKey);
-      throw new Error("Ce compte ne peut pas gérer les recrutements.");
+      showStatus(getStaffPermissionMessage(), true);
+      return;
     }
     setAuthenticated(true);
     showStatus("");
     window.dispatchEvent(new Event("kairox:manager-ready"));
     await Promise.all([loadOpenings(), loadApplications()]);
   } catch (error) {
-    showStatus("Connexion impossible. Vérifie tes identifiants et que ton compte est autorisé.", true);
+    sessionStorage.removeItem(sessionStorageKey);
+    setAuthenticated(false);
+    showStatus(`La connexion Supabase a réussi, mais la vérification des droits Staff a échoué. ${getStaffPermissionMessage()}`, true);
     console.error(error);
   } finally {
     submitButton.disabled = false;
