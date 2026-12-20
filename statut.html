@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101114">
+    <meta name="description" content="Consulte le statut actuel des services de Kairox Studio.">
+    <title>Statut du Serveur — Kairox Studio</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script src="config.js" defer></script>
+    <script src="script.js" defer></script>
+    <script src="statut.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Kairox Studio, accueil"><span class="brand-mark" aria-hidden="true"><span></span></span><span>KAIROX<span class="brand-light"> STUDIO</span></span></a>
+      <button class="music-toggle" id="music-toggle" type="button" aria-label="Musique indisponible" aria-pressed="false" disabled><span class="music-icon" aria-hidden="true">♫</span><span id="music-label">Musique indisponible</span></button>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="sr-only">Ouvrir le menu</span><span></span><span></span></button>
+      <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
+        <a class="nav-link" href="index.html">Accueil</a>
+        <div class="nav-dropdown"><button class="nav-link nav-dropdown-toggle" type="button" aria-expanded="false" aria-controls="community-menu">Communauté <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="community-menu"><a href="joueurs.html"><span class="dropdown-icon" aria-hidden="true">◎</span><span><strong>Joueurs</strong><small>Découvrir la communauté</small></span></a><a href="recrutements.html"><span class="dropdown-icon" aria-hidden="true">▣</span><span><strong>Recrutements</strong><small>Rejoindre l'équipe Staff</small></span></a></div></div>
+        <div class="nav-dropdown"><button class="nav-link nav-dropdown-toggle is-current" type="button" aria-expanded="false" aria-controls="help-menu">Aide <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="help-menu"><a class="is-selected" href="statut.html"><span class="dropdown-icon" aria-hidden="true">◉</span><span><strong>Statut du Serveur</strong><small>État des services Kairox</small></span></a><a href="avis-bugs.html"><span class="dropdown-icon" aria-hidden="true">✎</span><span><strong>Avis &amp; Bugs</strong><small>Donner un avis ou signaler un bug</small></span></a><a href="support.html"><span class="dropdown-icon" aria-hidden="true">?</span><span><strong>Support</strong><small>Assistance et débannissement</small></span></a></div></div>
+        <a class="nav-cta" href="https://www.roblox.com/fr/games/81229478262461/Site-28-SCP-RP-FR" target="_blank" rel="noreferrer">Boutique <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+    <main>
+      <section class="inner-hero section-wrap compact-hero"><div class="section-label"><span>AIDE</span> DISPONIBILITÉ</div><h1>Statut du<br><span>Serveur.</span></h1><p>L'équipe Kairox met à jour ici l'état de ses services et les incidents en cours.</p></section>
+      <section class="status-panel section-wrap" aria-live="polite">
+        <div class="status-card">
+          <div class="status-card-heading"><span class="status-orb" id="status-orb"></span><span class="status-kicker">STATUT ACTUEL</span></div>
+          <h2 id="server-status-title">Chargement…</h2>
+          <p id="server-status-message">Vérification de l'état des services.</p>
+          <small id="server-status-updated"></small>
+        </div>
+        <p id="server-status-error" class="form-status is-error" role="status"></p>
+      </section>
+    </main>
+    <footer class="site-footer"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><span></span></span><span>KAIROX<span class="brand-light"> STUDIO</span></span></a><p>Un studio indépendant, des aventures Roblox.</p><a class="footer-admin" href="equipe.html">Équipe Staff <span aria-hidden="true">↗</span></a><span class="copyright">© <span id="year"></span> Kairox Studio</span></footer>
+    <audio id="background-music" preload="none"></audio>
+  </body>
+</html>

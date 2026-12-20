@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101114">
+    <meta name="description" content="Envoie un avis ou signale un bug à l'équipe Kairox Studio.">
+    <title>Avis &amp; Bugs — Kairox Studio</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script src="config.js" defer></script>
+    <script src="script.js" defer></script>
+    <script src="avis-bugs.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Kairox Studio, accueil"><span class="brand-mark" aria-hidden="true"><span></span></span><span>KAIROX<span class="brand-light"> STUDIO</span></span></a>
+      <button class="music-toggle" id="music-toggle" type="button" aria-label="Musique indisponible" aria-pressed="false" disabled><span class="music-icon" aria-hidden="true">♫</span><span id="music-label">Musique indisponible</span></button>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="sr-only">Ouvrir le menu</span><span></span><span></span></button>
+      <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
+        <a class="nav-link" href="index.html">Accueil</a>
+        <div class="nav-dropdown"><button class="nav-link nav-dropdown-toggle" type="button" aria-expanded="false" aria-controls="community-menu">Communauté <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="community-menu"><a href="joueurs.html"><span class="dropdown-icon" aria-hidden="true">◎</span><span><strong>Joueurs</strong><small>Découvrir la communauté</small></span></a><a href="recrutements.html"><span class="dropdown-icon" aria-hidden="true">▣</span><span><strong>Recrutements</strong><small>Rejoindre l'équipe Staff</small></span></a></div></div>
+        <div class="nav-dropdown"><button class="nav-link nav-dropdown-toggle is-current" type="button" aria-expanded="false" aria-controls="help-menu">Aide <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="help-menu"><a href="statut.html"><span class="dropdown-icon" aria-hidden="true">◉</span><span><strong>Statut du Serveur</strong><small>État des services Kairox</small></span></a><a class="is-selected" href="avis-bugs.html"><span class="dropdown-icon" aria-hidden="true">✎</span><span><strong>Avis &amp; Bugs</strong><small>Donner un avis ou signaler un bug</small></span></a><a href="support.html"><span class="dropdown-icon" aria-hidden="true">?</span><span><strong>Support</strong><small>Assistance et débannissement</small></span></a></div></div>
+        <a class="nav-cta" href="https://www.roblox.com/fr/games/81229478262461/Site-28-SCP-RP-FR" target="_blank" rel="noreferrer">Boutique <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+    <main class="form-page">
+      <section class="inner-hero section-wrap compact-hero"><div class="section-label"><span>AIDE</span> AVIS &amp; BUGS</div><h1>On t'écoute.<br><span>On améliore.</span></h1><p>Partage ton expérience ou explique le problème rencontré. L'équipe consultera ton message.</p></section>
+      <section class="form-page-content section-wrap">
+        <form class="application-form community-form" id="feedback-form">
+          <div class="form-grid">
+            <label><span>Type de message <b>*</b></span><select name="kind" id="feedback-kind" required><option value="review">Donner un avis</option><option value="bug">Signaler un bug</option></select></label>
+            <label><span>Pseudo Roblox <b>*</b></span><input name="roblox_username" minlength="3" maxlength="20" required placeholder="Ton pseudo Roblox"></label>
+            <label class="form-wide"><span id="feedback-title-label">Titre de ton avis <b>*</b></span><input name="title" minlength="3" maxlength="100" required placeholder="En quelques mots"></label>
+            <label class="form-wide"><span id="feedback-details-label">Ton avis <b>*</b></span><textarea name="details" minlength="20" maxlength="2000" rows="4" required placeholder="Dis-nous ce que tu as apprécié ou ce qu'on pourrait améliorer."></textarea></label>
+            <label id="rating-field"><span>Ta note <b>*</b></span><select name="rating" required><option value="" selected disabled>Choisis une note</option><option value="5">★★★★★ — Excellent</option><option value="4">★★★★☆ — Très bien</option><option value="3">★★★☆☆ — Bien</option><option value="2">★★☆☆☆ — À améliorer</option><option value="1">★☆☆☆☆ — Mauvais</option></select></label>
+            <label><span>Contact Discord <small>(facultatif)</small></span><input name="contact" maxlength="100" placeholder="Pour qu'on puisse te répondre"></label>
+          </div>
+          <div class="form-bottom"><p>Ne partage pas de mot de passe ni d'informations personnelles.</p><button class="button button-primary" type="submit" id="feedback-submit">Envoyer <span aria-hidden="true">→</span></button></div>
+          <p class="form-status" id="feedback-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+    <footer class="site-footer"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><span></span></span><span>KAIROX<span class="brand-light"> STUDIO</span></span></a><a class="footer-admin" href="support.html">Contacter le support <span aria-hidden="true">→</span></a><span class="copyright">© <span id="year"></span> Kairox Studio</span></footer>
+    <audio id="background-music" preload="none"></audio>
+  </body>
+</html>

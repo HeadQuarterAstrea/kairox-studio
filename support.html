@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101114">
+    <meta name="description" content="Contacte l'équipe Kairox Studio pour obtenir de l'aide ou demander un débannissement.">
+    <title>Support — Kairox Studio</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script src="config.js" defer></script>
+    <script src="script.js" defer></script>
+    <script src="support.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Kairox Studio, accueil"><span class="brand-mark" aria-hidden="true"><span></span></span><span>KAIROX<span class="brand-light"> STUDIO</span></span></a>
+      <button class="music-toggle" id="music-toggle" type="button" aria-label="Musique indisponible" aria-pressed="false" disabled><span class="music-icon" aria-hidden="true">♫</span><span id="music-label">Musique indisponible</span></button>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="sr-only">Ouvrir le menu</span><span></span><span></span></button>
+      <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
+        <a class="nav-link" href="index.html">Accueil</a>
+        <div class="nav-dropdown"><button class="nav-link nav-dropdown-toggle" type="button" aria-expanded="false" aria-controls="community-menu">Communauté <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="community-menu"><a href="joueurs.html"><span class="dropdown-icon" aria-hidden="true">◎</span><span><strong>Joueurs</strong><small>Découvrir la communauté</small></span></a><a href="recrutements.html"><span class="dropdown-icon" aria-hidden="true">▣</span><span><strong>Recrutements</strong><small>Rejoindre l'équipe Staff</small></span></a></div></div>
+        <div class="nav-dropdown"><button class="nav-link nav-dropdown-toggle is-current" type="button" aria-expanded="false" aria-controls="help-menu">Aide <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="help-menu"><a href="statut.html"><span class="dropdown-icon" aria-hidden="true">◉</span><span><strong>Statut du Serveur</strong><small>État des services Kairox</small></span></a><a href="avis-bugs.html"><span class="dropdown-icon" aria-hidden="true">✎</span><span><strong>Avis &amp; Bugs</strong><small>Donner un avis ou signaler un bug</small></span></a><a class="is-selected" href="support.html"><span class="dropdown-icon" aria-hidden="true">?</span><span><strong>Support</strong><small>Assistance et débannissement</small></span></a></div></div>
+        <a class="nav-cta" href="https://www.roblox.com/fr/games/81229478262461/Site-28-SCP-RP-FR" target="_blank" rel="noreferrer">Boutique <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+    <main class="form-page">
+      <section class="inner-hero section-wrap compact-hero"><div class="section-label"><span>AIDE</span> SUPPORT</div><h1>On peut<br><span>t'aider.</span></h1><p>Contacte l'équipe pour une question ou dépose une demande de débannissement. Un administrateur pourra ensuite prendre ta demande en charge.</p></section>
+      <section class="form-page-content section-wrap">
+        <form class="application-form community-form" id="support-form">
+          <div class="form-grid">
+            <label><span>Type de demande <b>*</b></span><select name="kind" id="support-kind" required><option value="support">Demande de support</option><option value="unban">Demande de débannissement</option></select></label>
+            <label><span>Pseudo Roblox <b>*</b></span><input name="roblox_username" minlength="3" maxlength="20" required placeholder="Ton pseudo Roblox"></label>
+            <label><span>Contact Discord ou e-mail <b>*</b></span><input name="contact" minlength="2" maxlength="100" required placeholder="Pour que l'équipe puisse te répondre"></label>
+            <label><span>Sujet <b>*</b></span><input name="subject" minlength="3" maxlength="120" required placeholder="Résume ta demande"></label>
+            <label class="form-wide"><span id="support-details-label">Explique-nous ta demande <b>*</b></span><textarea name="details" minlength="30" maxlength="2000" rows="5" required placeholder="Décris le problème et ce dont tu as besoin."></textarea></label>
+          </div>
+          <div class="form-bottom"><p>Pour un débannissement, explique ce qui s'est passé et pourquoi tu demandes un réexamen. L'administrateur en charge sera attribué par le Staff.</p><button class="button button-primary" type="submit" id="support-submit">Envoyer ma demande <span aria-hidden="true">→</span></button></div>
+          <p class="form-status" id="support-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+    <footer class="site-footer"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><span></span></span><span>KAIROX<span class="brand-light"> STUDIO</span></span></a><a class="footer-admin" href="statut.html">Statut du Serveur <span aria-hidden="true">→</span></a><span class="copyright">© <span id="year"></span> Kairox Studio</span></footer>
+    <audio id="background-music" preload="none"></audio>
+  </body>
+</html>

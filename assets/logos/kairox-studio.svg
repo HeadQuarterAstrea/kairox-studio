@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" role="img" aria-labelledby="title description">
+  <title id="title">Kairox Studio</title>
+  <desc id="description">Logo officiel de Kairox Studio, un monogramme K dans un emblème bleu.</desc>
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#67c1ff"/><stop offset="1" stop-color="#1677d1"/>
+    </linearGradient>
+    <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+  </defs>
+  <circle cx="160" cy="160" r="112" fill="#1687e8" opacity=".22" filter="url(#shadow)"/>
+  <path d="M160 35l108 62v126l-108 62-108-62V97z" fill="#101720" stroke="url(#blue)" stroke-width="9" stroke-linejoin="round"/>
+  <path d="M160 60l86 50v100l-86 50-86-50V110z" fill="none" stroke="#67c1ff" stroke-opacity=".42" stroke-width="2"/>
+  <path d="M135 105v110m0-55 63-55m-63 55 68 55" fill="none" stroke="#f4f8fc" stroke-width="19" stroke-linecap="square" stroke-linejoin="bevel"/>
+  <path d="M291 160h52" stroke="#1687e8" stroke-width="3"/>
+  <text x="365" y="151" fill="#f4f8fc" font-family="Arial,sans-serif" font-size="66" font-weight="700" letter-spacing="7">KAIROX</text>
+  <text x="370" y="207" fill="#86bde9" font-family="Arial,sans-serif" font-size="31" font-weight="500" letter-spacing="13">STUDIO</text>
+  <path d="M370 233h360" stroke="#1687e8" stroke-width="2" opacity=".5"/>
+</svg>

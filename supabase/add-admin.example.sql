@@ -15,9 +15,10 @@ begin
   values (admin_user_id)
   on conflict (user_id) do nothing;
 
-  insert into public.staff_members (user_id, role)
-  values (admin_user_id, 'administrateur')
+  insert into public.staff_members (user_id, role, display_name)
+  values (admin_user_id, 'administrateur', 'Administrateur principal')
   on conflict (user_id) do update
-  set role = excluded.role;
+  set role = excluded.role,
+      display_name = excluded.display_name;
 end
 $$;

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101114">
+    <meta name="description" content="Découvre la communauté Kairox Studio et retrouve les joueurs sur Roblox.">
+    <title>Joueurs — Kairox Studio</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Kairox Studio, accueil"><span class="brand-mark" aria-hidden="true"><span></span></span><span>KAIROX<span class="brand-light"> STUDIO</span></span></a>
+      <button class="music-toggle" id="music-toggle" type="button" aria-label="Musique indisponible" aria-pressed="false" disabled><span class="music-icon" aria-hidden="true">♫</span><span id="music-label">Musique indisponible</span></button>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="sr-only">Ouvrir le menu</span><span></span><span></span></button>
+      <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
+        <a class="nav-link" href="index.html">Accueil</a>
+        <div class="nav-dropdown"><button class="nav-link nav-dropdown-toggle is-current" type="button" aria-expanded="false" aria-controls="community-menu">Communauté <span aria-hidden="true">⌄</span></button>
+          <div class="nav-dropdown-menu" id="community-menu"><a href="joueurs.html"><span class="dropdown-icon" aria-hidden="true">◎</span><span><strong>Joueurs</strong><small>Découvrir la communauté</small></span></a><a href="recrutements.html"><span class="dropdown-icon" aria-hidden="true">▣</span><span><strong>Recrutements</strong><small>Rejoindre l'équipe Staff</small></span></a></div>
+        </div>
+        <div class="nav-dropdown"><button class="nav-link nav-dropdown-toggle" type="button" aria-expanded="false" aria-controls="help-menu">Aide <span aria-hidden="true">⌄</span></button>
+          <div class="nav-dropdown-menu" id="help-menu"><a href="statut.html"><span class="dropdown-icon" aria-hidden="true">◉</span><span><strong>Statut du Serveur</strong><small>État des services Kairox</small></span></a><a href="avis-bugs.html"><span class="dropdown-icon" aria-hidden="true">✎</span><span><strong>Avis &amp; Bugs</strong><small>Donner un avis ou signaler un bug</small></span></a><a href="support.html"><span class="dropdown-icon" aria-hidden="true">?</span><span><strong>Support</strong><small>Assistance et débannissement</small></span></a></div>
+        </div>
+        <a class="nav-cta" href="https://www.roblox.com/fr/games/81229478262461/Site-28-SCP-RP-FR" target="_blank" rel="noreferrer">Boutique <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+    <main>
+      <section class="inner-hero section-wrap">
+        <div class="section-label"><span>JOUEURS</span> COMMUNAUTÉ KAIROX</div>
+        <h1>Entre dans<br><span>la partie.</span></h1>
+        <p>Retrouve les expériences du studio, joue avec la communauté et partage tes retours avec l'équipe Kairox.</p>
+        <div class="hero-actions">        <a class="button button-primary" href="https://www.roblox.com/fr/games/81229478262461/Site-28-SCP-RP-FR" target="_blank" rel="noreferrer">Jouer à Site-28 SCP RP <span aria-hidden="true">↗</span></a><a class="button button-quiet" href="recrutements.html">Voir les recrutements <span aria-hidden="true">→</span></a></div>
+      </section>
+      <section class="player-quick-links section-wrap">
+        <a href="statut.html"><span class="quick-link-icon" aria-hidden="true">◉</span><span><strong>Le serveur</strong><small>Voir son statut actuel</small></span><b aria-hidden="true">→</b></a>
+        <a href="avis-bugs.html"><span class="quick-link-icon" aria-hidden="true">✎</span><span><strong>Ton avis</strong><small>Une idée ou un bug ?</small></span><b aria-hidden="true">→</b></a>
+        <a href="support.html"><span class="quick-link-icon" aria-hidden="true">?</span><span><strong>Besoin d'aide ?</strong><small>Contacter le support</small></span><b aria-hidden="true">→</b></a>
+      </section>
+    </main>
+    <footer class="site-footer"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><span></span></span><span>KAIROX<span class="brand-light"> STUDIO</span></span></a><p>Un studio indépendant, des aventures Roblox.</p><a class="footer-admin" href="equipe.html">Équipe Staff <span aria-hidden="true">↗</span></a><span class="copyright">© <span id="year"></span> Kairox Studio</span></footer>
+    <audio id="background-music" preload="none"></audio>
+  </body>
+</html>

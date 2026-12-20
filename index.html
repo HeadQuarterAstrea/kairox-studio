@@ -11,7 +11,7 @@
     <script src="config.js" defer></script>
     <script src="script.js" defer></script>
   </head>
-  <body>
+  <body class="homepage">
     <header class="site-header">
       <a class="brand" href="#accueil" aria-label="Kairox Studio, accueil">
         <span class="brand-mark" aria-hidden="true"><span></span></span>
@@ -27,17 +27,22 @@
       </button>
       <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
         <a class="nav-link is-current" href="index.html">Accueil</a>
-        <a class="nav-link" href="index.html#jeux">Nos jeux</a>
         <div class="nav-dropdown">
           <button class="nav-link nav-dropdown-toggle" type="button" aria-expanded="false" aria-controls="community-menu">Communauté <span aria-hidden="true">⌄</span></button>
           <div class="nav-dropdown-menu" id="community-menu">
-            <a href="communaute.html"><span class="dropdown-icon" aria-hidden="true">◎</span><span><strong>La communauté</strong><small>Rejoindre les joueurs</small></span></a>
+            <a href="joueurs.html"><span class="dropdown-icon" aria-hidden="true">◎</span><span><strong>Joueurs</strong><small>Découvrir la communauté</small></span></a>
             <a href="recrutements.html"><span class="dropdown-icon" aria-hidden="true">▣</span><span><strong>Recrutements</strong><small>Rejoindre l'équipe Staff</small></span></a>
-            <a href="equipe.html"><span class="dropdown-icon" aria-hidden="true">✦</span><span><strong>Équipe Staff</strong><small>Découvrir les pôles et rôles</small></span></a>
           </div>
         </div>
-        <a class="nav-link" href="communaute.html#aide">Aide</a>
-        <a class="nav-cta" href="https://www.roblox.com/" target="_blank" rel="noreferrer">Boutique <span aria-hidden="true">↗</span></a>
+        <div class="nav-dropdown">
+          <button class="nav-link nav-dropdown-toggle" type="button" aria-expanded="false" aria-controls="help-menu">Aide <span aria-hidden="true">⌄</span></button>
+          <div class="nav-dropdown-menu" id="help-menu">
+            <a href="statut.html"><span class="dropdown-icon" aria-hidden="true">◉</span><span><strong>Statut du Serveur</strong><small>État des services Kairox</small></span></a>
+            <a href="avis-bugs.html"><span class="dropdown-icon" aria-hidden="true">✎</span><span><strong>Avis &amp; Bugs</strong><small>Donner un avis ou signaler un bug</small></span></a>
+            <a href="support.html"><span class="dropdown-icon" aria-hidden="true">?</span><span><strong>Support</strong><small>Assistance et débannissement</small></span></a>
+          </div>
+        </div>
+        <a class="nav-cta" href="https://www.roblox.com/fr/games/81229478262461/Site-28-SCP-RP-FR" target="_blank" rel="noreferrer">Boutique <span aria-hidden="true">↗</span></a>
       </nav>
     </header>
 
@@ -45,12 +50,13 @@
       <section class="hero" id="accueil">
         <div class="hero-glow" aria-hidden="true"></div>
         <div class="hero-content">
+          <img class="hero-wordmark" src="assets/logos/kairox-studio.svg" alt="Kairox Studio">
           <p class="eyebrow"><span class="status-dot"></span> LE STUDIO, CÔTÉ ROBLOX</p>
           <h1>Des mondes à vivre.<br><span>Des joueurs à réunir.</span></h1>
           <p class="hero-copy">Bienvenue chez Kairox Studio. Nous imaginons des expériences Roblox où chaque partie devient une nouvelle histoire à partager.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#jeux">Découvrir nos jeux <span aria-hidden="true">↓</span></a>
-            <a class="button button-quiet" href="#univers">Explorer le studio <span aria-hidden="true">↗</span></a>
+            <a class="button button-primary" href="https://www.roblox.com/fr/games/81229478262461/Site-28-SCP-RP-FR" target="_blank" rel="noreferrer">Jouer sur Roblox <span aria-hidden="true">↗</span></a>
+            <a class="button button-quiet" href="joueurs.html">Découvrir Kairox <span aria-hidden="true">→</span></a>
           </div>
           <div class="hero-note"><span class="roblox-glyph" aria-hidden="true">◩</span><span>Créé avec passion. À jouer sur Roblox.</span></div>
         </div>
@@ -63,80 +69,16 @@
           <span class="art-spark spark-two">✦</span>
           <div class="art-caption"><span class="caption-line"></span> UN UNIVERS EN CONSTRUCTION</div>
         </div>
-        <a class="scroll-cue" href="#univers"><span></span> DÉFILER POUR EXPLORER</a>
-      </section>
-
-      <section class="intro section-wrap" id="univers">
-        <div class="section-label"><span>01</span> QUI SOMMES-NOUS ?</div>
-        <div class="intro-content">
-          <h2>Le jeu est meilleur<br>quand on le vit <span>ensemble.</span></h2>
-          <p>Kairox Studio est un studio indépendant tourné vers Roblox. Notre ambition : créer des expériences accessibles, surprenantes et pensées pour se retrouver entre amis.</p>
-          <a class="text-link" href="communaute.html">En savoir plus sur nous <span aria-hidden="true">→</span></a>
-        </div>
-        <div class="intro-aside">
-          <div class="stat-number">01<span>+</span></div>
-          <p>studio, une infinité<br>d'idées à explorer</p>
-        </div>
-      </section>
-
-      <section class="games section-wrap" id="jeux">
-        <div class="section-heading">
-          <div>
-            <div class="section-label"><span>02</span> À L'AFFICHE</div>
-            <h2>Nos expériences</h2>
-          </div>
-          <p>De nouvelles aventures se préparent.<br>Restez dans les parages.</p>
-        </div>
-        <article class="game-card">
-          <div class="game-visual">
-            <div class="game-grid" aria-hidden="true"></div>
-            <span class="game-symbol" aria-hidden="true">K</span>
-            <span class="game-tag"><span class="status-dot"></span> EN PRÉPARATION</span>
-          </div>
-          <div class="game-details">
-            <div>
-              <p class="game-kicker">KAIROX STUDIO <span>•</span> ROBLOX</p>
-              <h3>La prochaine aventure</h3>
-              <p>Un nouveau monde se construit. Les détails arrivent bientôt.</p>
-            </div>
-            <a class="button button-outline" href="https://www.roblox.com/" target="_blank" rel="noreferrer">Explorer Roblox <span aria-hidden="true">↗</span></a>
-          </div>
-        </article>
-      </section>
-
-      <section class="recruitment section-wrap" id="recrutement">
-        <div class="section-heading">
-          <div>
-            <div class="section-label"><span>04</span> REJOINDRE L'ÉQUIPE</div>
-            <h2>On construit la suite<br><span>ensemble.</span></h2>
-          </div>
-          <p>Les responsables du Staff ouvrent les postes quand l'équipe recrute.<br>Consulte les rôles actuellement disponibles.</p>
-        </div>
-        <div class="recruitment-preview">
-          <div class="recruitment-preview-icon" aria-hidden="true">▣</div>
-          <div><h3>Les recrutements sont gérés par le Staff</h3><p>Quand un poste est ouvert, tu peux consulter les détails et envoyer ta candidature.</p></div>
-          <a class="button button-primary" href="recrutements.html">Voir les postes <span aria-hidden="true">→</span></a>
-        </div>
-      </section>
-
-      <section class="community" id="communaute">
-        <div class="community-inner">
-          <div class="section-label"><span>03</span> REJOIGNEZ L'AVENTURE</div>
-          <h2>La suite s'écrit<br><span>avec vous.</span></h2>
-          <p>Suivez Kairox Studio sur Roblox pour découvrir nos prochaines expériences dès leur sortie.</p>
-          <a class="button button-primary" href="communaute.html">Rejoindre la communauté <span aria-hidden="true">→</span></a>
-          <div class="community-decoration" aria-hidden="true">K</div>
-        </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <a class="brand" href="#accueil" aria-label="Kairox Studio, retour en haut">
+      <a class="brand" href="index.html" aria-label="Kairox Studio, retour en haut">
         <span class="brand-mark" aria-hidden="true"><span></span></span>
         <span>KAIROX<span class="brand-light"> STUDIO</span></span>
       </a>
       <p>Un studio indépendant, des aventures Roblox.</p>
-      <a class="footer-admin" href="admin.html">Espace Staff <span aria-hidden="true">↗</span></a>
+      <a class="footer-admin" href="equipe.html">Équipe Staff <span aria-hidden="true">↗</span></a>
       <span class="copyright">© <span id="year"></span> Kairox Studio</span>
     </footer>
     <audio id="background-music" preload="none" loop></audio>

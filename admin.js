@@ -329,6 +329,7 @@ async function restoreSession() {
       body: JSON.stringify({}),
     });
     if (isManager !== true) throw new Error("Ce compte ne peut pas gérer les recrutements.");
+    window.dispatchEvent(new Event("kairox:manager-ready"));
     await Promise.all([loadOpenings(), loadApplications()]);
   } catch (error) {
     sessionStorage.removeItem(sessionStorageKey);
@@ -382,6 +383,7 @@ loginForm.addEventListener("submit", async (event) => {
     }
     setAuthenticated(true);
     showStatus("");
+    window.dispatchEvent(new Event("kairox:manager-ready"));
     await Promise.all([loadOpenings(), loadApplications()]);
   } catch (error) {
     showStatus("Connexion impossible. Vérifie tes identifiants et que ton compte est autorisé.", true);

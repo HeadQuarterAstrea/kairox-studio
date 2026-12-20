@@ -11,6 +11,7 @@
     <script src="config.js" defer></script>
     <script src="staff-roles.js" defer></script>
     <script src="admin.js" defer></script>
+    <script src="admin-community.js" defer></script>
   </head>
   <body class="admin-page">
     <header class="site-header">
@@ -56,6 +57,26 @@
               <button class="button button-outline" id="admin-logout" type="button">Déconnexion</button>
             </div>
             <div class="applications-list" id="applications-list"></div>
+          </section>
+          <section class="staff-management-section" id="server-status-management">
+            <div class="section-label"><span>03</span> STATUT DU SERVEUR</div>
+            <h2>Mettre à jour le statut</h2>
+            <form class="opening-manager-form" id="server-status-form">
+              <label><span>État du service</span><select name="status" required><option value="online">En ligne — tout fonctionne</option><option value="degraded">Perturbé — certains services sont affectés</option><option value="maintenance">Maintenance en cours</option><option value="offline">Indisponible</option></select></label>
+              <label><span>Message affiché aux joueurs</span><textarea name="message" rows="3" maxlength="500" required></textarea></label>
+              <button class="button button-primary" type="submit">Publier le statut <span aria-hidden="true">→</span></button>
+            </form>
+          </section>
+          <section class="staff-management-section">
+            <div class="section-label"><span>04</span> AVIS &amp; BUGS</div>
+            <h2>Messages des joueurs</h2>
+            <div class="moderation-list" id="feedback-management-list"></div>
+          </section>
+          <section class="staff-management-section">
+            <div class="section-label"><span>05</span> SUPPORT</div>
+            <h2>Demandes et débannissements</h2>
+            <p>Attribue chaque demande à un administrateur, puis mets son état à jour.</p>
+            <div class="moderation-list" id="support-management-list"></div>
           </section>
         </div>
         <p class="admin-status" id="admin-status" role="status" aria-live="polite"></p>
