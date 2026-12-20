@@ -31,14 +31,14 @@ async function loadOpening() {
     );
     if (!response.ok) throw new Error(`Vérification impossible (HTTP ${response.status}).`);
     const [opening] = await response.json();
-    const role = window.KAIROX_ROLES.find((item) => item.value === opening?.role);
-    if (!opening || !role) {
+    const pole = window.KAIROX_RECRUITMENT_POLES.find((item) => item.value === opening?.role);
+    if (!opening || !pole) {
       openingDescription.textContent = "Ce recrutement est fermé ou n'existe plus.";
       setStatus("Consulte la liste pour voir les postes actuellement ouverts.", true);
       return;
     }
 
-    openingDescription.textContent = `${role.label} — ${role.department}${opening.description ? `. ${opening.description}` : ""}`;
+    openingDescription.textContent = `${pole.label}${opening.description ? `. ${opening.description}` : ""}`;
     form.elements.recruitment_opening_id.value = opening.id;
     form.elements.role.value = opening.role;
     form.hidden = false;

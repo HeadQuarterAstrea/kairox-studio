@@ -15,14 +15,12 @@ const supabaseConfigured = Boolean(supabaseUrl && supabaseAnonKey);
 
 document.querySelector("#year").textContent = new Date().getFullYear();
 
-window.KAIROX_ROLES
-  .filter((role) => window.KAIROX_RECRUITMENT_ROLE_VALUES.includes(role.value))
-  .forEach((role) => {
-    const option = document.createElement("option");
-    option.value = role.value;
-    option.textContent = `${role.label} — ${role.department}`;
-    openingRole.append(option);
-  });
+window.KAIROX_RECRUITMENT_POLES.forEach((pole) => {
+  const option = document.createElement("option");
+  option.value = pole.value;
+  option.textContent = pole.label;
+  openingRole.append(option);
+});
 
 function showStatus(message, isError = false) {
   adminStatus.textContent = message;
@@ -119,6 +117,9 @@ function createApplicationCard(application) {
     gestion_developpement: "Gestion Développement",
     developpeur: "Développeur",
     loriste: "Loriste",
+    pole_moderation: "Pôle Modération",
+    pole_animation: "Pôle Animation",
+    pole_creativite: "Pôle Créativité",
   };
   const roleName = roleLabels[application.role] ?? application.role;
   role.textContent = `Poste : ${roleName}`;
@@ -209,26 +210,23 @@ function getLatestOpenings(openings) {
 }
 
 function createOpeningCard(opening) {
-  const role = window.KAIROX_ROLES.find((item) => item.value === opening.role);
-  if (!role) return null;
+  const pole = window.KAIROX_RECRUITMENT_POLES.find((item) => item.value === opening.role);
+  if (!pole) return null;
 
   const card = document.createElement("article");
   card.className = "opening-manager-card";
   const details = document.createElement("div");
-  const department = document.createElement("p");
-  department.className = "role-pole";
-  department.textContent = role.department;
   const title = document.createElement("h3");
-  title.textContent = role.label;
+  title.textContent = pole.label;
   const description = document.createElement("p");
   description.className = "opening-description";
   description.textContent = opening.description || "Aucune description renseignée.";
-  details.append(department, title, description);
+  details.append(title, description);
 
   const button = document.createElement("button");
   button.type = "button";
   button.className = opening.is_open ? "button button-outline" : "button button-primary";
-  button.textContent = opening.is_open ? "Fermer le poste" : "Ouvrir le poste";
+  button.textContent = opening.is_open ? "Fermer le pôle" : "Ouvrir le pôle";
   button.addEventListener("click", async () => {
     button.disabled = true;
     try {
@@ -251,7 +249,7 @@ function createOpeningCard(opening) {
           },
           body: JSON.stringify({
             role: opening.role,
-            department: role.department,
+            department: pole.label,
             description: opening.description ?? "",
           }),
         });
@@ -277,9 +275,8 @@ async function loadOpenings() {
       "recruitment_openings?select=id,role,description,is_open,opened_at&order=opened_at.desc",
     );
     const latestOpenings = getLatestOpenings(openings);
-    const cards = window.KAIROX_ROLES
-      .filter((role) => window.KAIROX_RECRUITMENT_ROLE_VALUES.includes(role.value))
-      .map((role) => latestOpenings.get(role.value))
+    const cards = window.KAIROX_RECRUITMENT_POLES
+      .map((pole) => latestOpenings.get(pole.value))
       .filter(Boolean)
       .map(createOpeningCard)
       .filter(Boolean);
@@ -299,7 +296,7 @@ async function loadOpenings() {
     Array.from(openingRole.options).forEach((option) => {
       option.disabled = openRoles.has(option.value);
     });
-    openingRole.value = window.KAIROX_ROLES.find((role) => !openRoles.has(role.value))?.value ?? "";
+    openingRole.value = window.KAIROX_RECRUITMENT_POLES.find((pole) => !openRoles.has(pole.value))?.value ?? "";
     openingSubmit.disabled = openingRole.value === "";
   } catch (error) {
     const failed = document.createElement("p");
@@ -317,7 +314,8 @@ openingForm.addEventListener("submit", async (event) => {
 
   openingSubmit.disabled = true;
   try {
-    const selectedRole = window.KAIROX_ROLES.find((role) => role.value === openingRole.value);
+    const selectedPole = window.KAIROX_RECRUITMENT_POLES.find((pole) => pole.value === openingRole.value);
+    if (!selectedPole) throw new Error("Choisis un pôle de recrutement valide.");
     const formData = new FormData(openingForm);
     const response = await adminRequest("recruitment_openings", {
       method: "POST",
@@ -326,8 +324,8 @@ openingForm.addEventListener("submit", async (event) => {
         Prefer: "return=minimal",
       },
       body: JSON.stringify({
-        role: selectedRole.value,
-        department: selectedRole.department,
+        role: selectedPole.value,
+        department: selectedPole.label,
         description: formData.get("description").trim(),
       }),
     });

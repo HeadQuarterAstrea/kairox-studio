@@ -179,18 +179,16 @@ h1 span, h2 span { color: var(--accent); }
 .opening-description { max-width: 500px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.75; overflow-wrap: anywhere; }
 .opening-card .button { flex: 0 0 auto; }
 .openings-section > .form-status { margin-top: 20px; }
-.recruitment-groups { display: grid; gap: 34px; margin-top: 30px; }
-.recruitment-group > h3 { margin: 0 0 14px; color: #aeb0b7; font: 600 12px "Space Grotesk", sans-serif; letter-spacing: .12em; text-transform: uppercase; }
-.recruitment-role-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.recruitment-role { min-width: 0; padding: 20px; border: 1px solid var(--line); background: #1b1d22; }
-.recruitment-role.is-open { border-color: rgba(105, 177, 255, .4); }
-.recruitment-role h3 { margin: 0 0 12px; font-size: 16px; }
+.recruitment-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 30px; }
+.recruitment-pole-card { min-width: 0; min-height: 190px; display: flex; flex-direction: column; align-items: flex-start; padding: 24px; border: 1px solid var(--line); background: #1b1d22; }
+.recruitment-pole-card.is-open { border-color: rgba(105, 177, 255, .4); }
+.recruitment-pole-card h3 { margin: 0 0 18px; font-size: 18px; }
 .recruitment-state { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font-size: 11px; }
 .recruitment-state::before { width: 7px; height: 7px; border-radius: 50%; background: #74767e; content: ""; }
 .recruitment-state.is-open { color: #83c99c; }
 .recruitment-state.is-open::before { background: #61c582; }
-.recruitment-role .opening-description { margin-top: 12px; }
-.recruitment-role .button { margin-top: 17px; }
+.recruitment-pole-card .opening-description { margin-top: 12px; }
+.recruitment-pole-card .button { margin-top: auto; }
 
 .admin-page { min-height: 100vh; display: flex; flex-direction: column; }
 .admin-page .site-header { width: 100%; }
@@ -364,8 +362,9 @@ h1 span, h2 span { color: var(--accent); }
   .application-card { padding: 16px; }
   .application-card-heading { align-items: flex-start; flex-direction: column; gap: 6px; }
   .inner-hero { min-height: 0; padding-top: 66px; padding-bottom: 60px; }
-  .community-tiles, .openings-list, .recruitment-role-list { grid-template-columns: 1fr; }
+  .community-tiles, .openings-list { grid-template-columns: 1fr; }
   .community-tiles { padding-bottom: 60px; }
+  .recruitment-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .opening-card, .opening-manager-card { align-items: flex-start; flex-direction: column; }
   .recruitment-preview { align-items: flex-start; flex-direction: column; }
   .recruitment-preview .button { margin-left: 0; }
@@ -376,6 +375,7 @@ h1 span, h2 span { color: var(--accent); }
   .homepage .hero-art { right: 0; }
   .homepage .hero-content { padding-bottom: 320px; }
   .player-quick-links { grid-template-columns: 1fr; }
+  .recruitment-groups { grid-template-columns: 1fr; }
   .community-form .form-grid { grid-template-columns: 1fr; }
   .status-card { padding: 25px; }
   .moderation-card-heading { align-items: flex-start; flex-direction: column; }

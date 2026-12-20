@@ -1,20 +1,6 @@
 const config = window.KAIROX_CONFIG ?? {};
 const supabaseUrl = (config.supabaseUrl ?? "").replace(/\/+$/, "");
 const supabaseAnonKey = config.supabaseAnonKey ?? "";
-const groups = [
-  {
-    label: "Pôle Modération",
-    roles: ["moderateur_junior", "moderateur_titulaire", "moderateur_senior"],
-  },
-  {
-    label: "Pôle Animation",
-    roles: ["animateur_junior", "animateur"],
-  },
-  {
-    label: "Pôle Créativité",
-    roles: ["developpeur", "loriste"],
-  },
-];
 const container = document.querySelector("#recruitment-groups");
 const count = document.querySelector("#openings-count");
 const status = document.querySelector("#openings-status");
@@ -24,12 +10,12 @@ function message(text, isError = false) {
   status.classList.toggle("is-error", isError);
 }
 
-function makeRoleCard(role, opening, available) {
+function makePoleCard(pole, opening, available) {
   const card = document.createElement("article");
-  card.className = `recruitment-role${opening ? " is-open" : ""}`;
+  card.className = `recruitment-pole-card${opening ? " is-open" : ""}`;
 
   const heading = document.createElement("h3");
-  heading.textContent = role.label;
+  heading.textContent = pole.label;
   card.append(heading);
 
   if (!available) {
@@ -68,34 +54,20 @@ function makeRoleCard(role, opening, available) {
   return card;
 }
 
-function renderGroups(openings, available) {
+function renderPoles(openings, available) {
   const openingsByRole = new Map(
     openings.map((opening) => [opening.role, opening]),
   );
-  const rolesById = new Map(window.KAIROX_ROLES.map((role) => [role.value, role]));
-  const sections = groups.map((group) => {
-    const section = document.createElement("section");
-    section.className = "recruitment-group";
-    const heading = document.createElement("h3");
-    heading.textContent = group.label;
-    const list = document.createElement("div");
-    list.className = "recruitment-role-list";
-
-    group.roles.forEach((roleId) => {
-      const role = rolesById.get(roleId);
-      if (role) list.append(makeRoleCard(role, openingsByRole.get(roleId), available));
-    });
-
-    section.append(heading, list);
-    return section;
-  });
-  container.replaceChildren(...sections);
+  const cards = window.KAIROX_RECRUITMENT_POLES.map((pole) =>
+    makePoleCard(pole, openingsByRole.get(pole.value), available),
+  );
+  container.replaceChildren(...cards);
 }
 
 async function loadOpenings() {
   if (!supabaseUrl || !supabaseAnonKey) {
     count.textContent = "Recrutements indisponibles";
-    renderGroups([], false);
+    renderPoles([], false);
     message("Le service de recrutement n'est pas configuré.", true);
     return;
   }
@@ -109,10 +81,10 @@ async function loadOpenings() {
 
     const openings = await response.json();
     const validOpenings = openings.filter((opening) =>
-      groups.some((group) => group.roles.includes(opening.role)),
+      window.KAIROX_RECRUITMENT_POLES.some((pole) => pole.value === opening.role),
     );
-    count.textContent = `${validOpenings.length} poste${validOpenings.length === 1 ? "" : "s"} ouvert${validOpenings.length === 1 ? "" : "s"}`;
-    renderGroups(validOpenings, true);
+    count.textContent = `${validOpenings.length} pôle${validOpenings.length === 1 ? "" : "s"} ouvert${validOpenings.length === 1 ? "" : "s"}`;
+    renderPoles(validOpenings, true);
     message(
       validOpenings.length
         ? ""
@@ -120,7 +92,7 @@ async function loadOpenings() {
     );
   } catch (error) {
     count.textContent = "Chargement impossible";
-    renderGroups([], false);
+    renderPoles([], false);
     message("Impossible de charger les recrutements. Réessaie plus tard.", true);
     console.error(error);
   }
