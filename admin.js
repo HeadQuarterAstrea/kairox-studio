@@ -44,7 +44,7 @@ function getLoginFailureMessage(status) {
 }
 
 function getStaffPermissionMessage() {
-  return "Le compte Supabase est reconnu, mais n'a pas les droits Staff. Applique les migrations, puis exécute supabase/add-admin.example.sql avec l'adresse de ce compte.";
+  return "Le mot de passe est accepté, mais ce compte n'a pas le rôle de gestion dans le projet Supabase utilisé par le site. Vérifie que supabase/add-admin.example.sql a été exécuté dans ce même projet et que l'adresse du script correspond à ton compte Auth.";
 }
 
 function readSession() {

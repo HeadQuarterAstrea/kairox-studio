@@ -25,7 +25,7 @@ L'accueil tient sur un seul écran d'ordinateur. La navigation comprend Accueil,
 5. Pour ajouter les autres membres, créez d'abord leur utilisateur dans **Authentication > Users**, puis utilisez `supabase/add-staff-role.example.sql` avec la même adresse et le rôle voulu. Un utilisateur n'a qu'un rôle Staff à la fois.
 6. Connectez-vous dans [l'espace Staff](admin.html) avec l'adresse et le mot de passe Supabase créés à l'étape 2 — pas avec les identifiants Roblox ou GitHub. Seuls Direction, Superviseur et Administrateur peuvent gérer le site.
 
-Il n'existe pas de compte ou de mot de passe Staff par défaut. L'espace Staff affiche maintenant si le problème vient des identifiants, de la connexion Supabase ou du rôle manquant.
+Il n'existe pas de compte ou de mot de passe Staff par défaut. Si l'authentification réussit mais que l'accès Staff est refusé, vérifiez que le script `add-admin.example.sql` a été exécuté dans le même projet Supabase que l'URL de `config.js`, et que son adresse correspond exactement à celle de l'utilisateur Auth. Ce message signifie que le mot de passe est bon mais que le rôle Administrateur n'est pas reconnu pour ce projet.
 
 Les règles RLS empêchent l'accès public aux candidatures, autorisent l'envoi uniquement pour un poste encore ouvert, et réservent leur consultation et leur suivi aux responsables autorisés. Le formulaire de candidature ne demande pas de mot de passe.
 
